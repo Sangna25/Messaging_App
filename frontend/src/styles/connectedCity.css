@@ -1,0 +1,284 @@
+/* Panel */
+.connected-city {
+  --art-w: min(100%, calc(100dvh * 800 / 887));
+  --text-left: calc((100% - var(--art-w)) / 2 + 40px);
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1c1c1f;
+  font-family: "Sora", sans-serif;
+}
+
+/* Illustration */
+.city-scene {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--art-w);
+  aspect-ratio: 800 / 887;
+  transform: translateX(-50%);
+}
+.city-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(71%);
+}
+
+/* Text on the sky */
+.city-brand,
+.city-caption {
+  position: absolute;
+  left: var(--text-left);
+  z-index: 3;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
+}
+.city-brand {
+  top: 24px;
+  font-family: "Parisienne", cursive;
+  font-size: 64px;
+  line-height: 1.2;
+  color: #67e8f9;
+}
+.city-caption {
+  top: 120px;
+  max-width: 440px;
+}
+.city-caption h2 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 1.7vw, 32px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: #fff;
+}
+.city-caption p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cffafe;
+}
+
+/* Threads */
+.city-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.city-thread {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: 12s linear infinite;
+}
+.thread-general {
+  stroke: #b4cb94;
+  animation-name: thread-1;
+}
+.thread-decision {
+  stroke: #d5a6cf;
+  animation-name: thread-2;
+}
+.thread-task {
+  stroke: #efc477;
+  animation-name: thread-3;
+}
+.thread-update {
+  stroke: #e9a4ab;
+  animation-name: thread-4;
+}
+
+@keyframes thread-1 {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  15%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes thread-2 {
+  0%,
+  18% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  19% {
+    opacity: 1;
+  }
+  33%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes thread-3 {
+  0%,
+  36% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  37% {
+    opacity: 1;
+  }
+  51%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes thread-4 {
+  0%,
+  54% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  69%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Message bubbles */
+.city-message {
+  opacity: 0;
+  translate: 0 35px;
+  animation: 12s ease-out infinite;
+}
+.city-message text {
+  font-size: 14px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: #493345;
+}
+.message-general {
+  translate: 30px 35px;
+  animation-name: message-1;
+}
+.message-decision {
+  animation-name: message-2;
+}
+.message-task {
+  animation-name: message-3;
+}
+.message-update {
+  animation-name: message-4;
+}
+
+.message-general rect {
+  fill: #dce8cc;
+}
+.message-decision rect {
+  fill: #ead4e7;
+}
+.message-task rect {
+  fill: #f5dfb4;
+}
+.message-update rect {
+  fill: #f3d4d8;
+}
+
+@keyframes message-1 {
+  0%,
+  14% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  18%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes message-2 {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  36%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes message-3 {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  54%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes message-4 {
+  0%,
+  68% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  72%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .city-thread,
+  .city-message {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}

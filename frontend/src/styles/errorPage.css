@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Parisienne&family=Sora:wght@400;500;600;700;800&display=swap");
+
+.weave-error {
+  min-height: 100dvh;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: #f1ebf0;
+  color: #493345;
+  font-family: "Sora", sans-serif;
+}
+
+.weave-error-content {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+.weave-error-brand {
+  display: inline-block;
+  font-family: "Parisienne", cursive;
+  font-size: 54px;
+  line-height: 1;
+  color: #76546e;
+}
+
+/* Illustration */
+
+.weave-error-illustration {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 24px auto 40px;
+  padding-bottom: 42px;
+}
+
+.weave-error-number {
+  display: block;
+  font-size: clamp(100px, 23vw, 180px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.08em;
+  color: #493345;
+}
+
+.weave-error-threads {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.weave-thread {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: weave-draw-thread 1.5s ease-in-out;
+}
+
+.olive-thread {
+  stroke: #8a9b70;
+}
+
+.plum-thread {
+  stroke: #76546e;
+}
+
+/* Thread animation */
+
+@keyframes weave-draw-thread {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes weave-redraw-thread {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (hover: hover) {
+  .weave-error-illustration:hover .weave-thread {
+    animation-name: weave-redraw-thread;
+  }
+}
+
+/* Text */
+
+.weave-error h1 {
+  margin: 0 0 16px;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+}
+
+.weave-error-description {
+  max-width: 430px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #76546e;
+}
+
+/* Actions */
+
+.weave-error-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.weave-error-back,
+.weave-error-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid #493345;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.weave-error-back {
+  background: #493345;
+  color: #fff;
+}
+
+.weave-error-back:hover {
+  background: #76546e;
+  transform: translateY(-2px);
+}
+
+.weave-error-retry {
+  background: transparent;
+  color: #493345;
+}
+
+.weave-error-retry:hover {
+  background: #e5dbe4;
+}
+
+.weave-error-back:focus-visible,
+.weave-error-retry:focus-visible {
+  outline: 2px solid #76546e;
+  outline-offset: 4px;
+}
+
+.weave-error-support {
+  margin: 24px 0 0;
+  font-size: 12px;
+  color: #76546e;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .weave-error-brand {
+    font-size: 44px;
+  }
+
+  .weave-error-illustration {
+    margin: 24px auto 28px;
+    padding-bottom: 30px;
+  }
+
+  .weave-error-description {
+    font-size: 13px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .weave-thread,
+  .weave-error-illustration:hover .weave-thread {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .weave-error-back,
+  .weave-error-retry {
+    transition: none;
+  }
+
+  .weave-error-back:hover {
+    transform: none;
+  }
+}
