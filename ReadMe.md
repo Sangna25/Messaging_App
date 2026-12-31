@@ -8,6 +8,10 @@ Important decisions, commitments and tasks often get buried in long conversation
 
 ---
 
+## At a glance
+
+**Real-time collaboration** · **Message-to-task workflow** · **Group permissions**
+
 ## Features
 
 ### Real-Time Messaging
@@ -137,6 +141,24 @@ or deletion to preserve work history.
     └── ReadMe.md
 
 ---
+
+## Run locally
+
+Install dependencies separately in `backend/` and `frontend/`. Configure the PostgreSQL database, authentication, email and media services required by the backend before starting it. Start each application in its own terminal:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+This project is intended for local development; no public deployment is linked here.
 
 ## Project Documentation
 
